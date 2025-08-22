@@ -32,4 +32,22 @@ public class ProduitController {
     public Produit create(@RequestBody Produit produit) {
         return produitService.createProduit(produit);
     }
+
+    @Operation(summary = "retourner un produit")
+    @GetMapping("{id}")
+    public Produit getPRoduit(@PathVariable Long id) {
+        return produitService.getProduitById(id);
+    }
+
+    @Operation(summary = "supprimer un produit")
+    @DeleteMapping("{id}")
+    public String deleteProduit(@PathVariable Long id) {
+        return produitService.deleteProduitById(id);
+    }
+
+    @Operation(summary = "modifier un produit")
+    @PutMapping("{id}")
+    public Produit editProduit(@PathVariable Long id, @RequestBody Produit produit) {
+        return produitService.modifierProduitById(id, produit);
+    }
 }
